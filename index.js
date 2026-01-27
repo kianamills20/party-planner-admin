@@ -1,6 +1,6 @@
 // === Constants ===
 const BASE = "https://fsa-crud-2aa9294fe819.herokuapp.com/api";
-const COHORT = ""; // Make sure to change this!
+const COHORT = "/2511-FTB-CT-WEB-PT-KIANA";
 const API = BASE + COHORT;
 
 // === State ===
@@ -56,6 +56,52 @@ async function getGuests() {
     console.error(e);
   }
 }
+
+const addNewParty = async (event) => {
+  event.preventDefault();
+   try {
+    const formData = new FormData(event.target);
+    const newParty = {
+      name: formData.get("name"),
+      description: formData.get("description"),
+      location: formData.get("location"),
+      date: new Date(formData.get("date")).toISOString(),
+    };
+    const response = await fetch(API + "/events", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(newParty),
+    });
+    if (!response.ok) {
+      throw new Error(`API error:${response.status}${response.statusText}`);
+    }
+   await getParties();
+   event.target.reset();
+  } catch(err) {
+    console.error("Uh oh trouble creating a party!", err);
+  }
+};
+
+const removeSelectedParty = async (events) => {
+  if (!selectedParty) return;
+  try {
+    const response = await fetch(API + "/events/" + id, {
+      method: "DELETE",
+    });
+    if (!response.ok) {
+      throw new Error(`API error:${response.status} ${response.statusText}`);
+    }
+    selectedParty = null;
+    console.log("New event DELETE sent");
+  } catch (err) {
+    console.error(
+      `Whoops, trouble removing party #${selectedParty?.id} from the list!`,
+      err,
+    );
+  }
+};
 
 // === Components ===
 
@@ -126,6 +172,15 @@ function GuestList() {
   $ul.replaceChildren(...$guests);
 
   return $ul;
+}
+function NewPartyForm() {
+  const $form = document.createElement("form");
+  $form.innerHTML = `
+  <h2> Add a Party </h2>
+  <label>
+  Name
+  <input
+  `
 }
 
 // === Render ===
