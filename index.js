@@ -1,6 +1,6 @@
 // === Constants ===
 const BASE = "https://fsa-crud-2aa9294fe819.herokuapp.com/api";
-const COHORT = "/2511-FTB-CT-WEB-PT-KIANA";
+const COHORT = "/2511-FTB-CT-WEB-PT";
 const API = BASE + COHORT;
 
 // === State ===
@@ -87,7 +87,7 @@ const addNewParty = async (event) => {
 const removeSelectedParty = async (events) => {
   if (!selectedParty) return;
   try {
-    const response = await fetch(API + "/events/" + id, {
+    const response = await fetch(`${API}/events/${selectedParty.id}`, {
       method: "DELETE",
     });
     if (!response.ok) {
@@ -102,7 +102,6 @@ const removeSelectedParty = async (events) => {
     );
   }
 };
-
 // === Components ===
 
 /** Party name that shows more details about the party when clicked */
@@ -148,7 +147,9 @@ function SelectedParty() {
     <address>${selectedParty.location}</address>
     <p>${selectedParty.description}</p>
     <GuestList></GuestList>
+      <button id="deleteparty">Delete Party</button>
   `;
+  $party.querySelector("#deleteparty").addEventListener("click", removeSelectedParty);
   $party.querySelector("GuestList").replaceWith(GuestList());
 
   return $party;
@@ -182,15 +183,15 @@ function NewPartyForm() {
   <input name="name" add name here/>
   </label>
   <label>
-  Name
+  Description
   <input name="description" add description here/>
   </label>
   <label>
-  Name
+  Date
   <input name="date" type="date" add date here/>
   </label>
   <label>
-  Name
+  Location
   <input name="location" add location here/>
   </label>
   <button type="submit"> Add Party </button>
