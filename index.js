@@ -179,8 +179,24 @@ function NewPartyForm() {
   <h2> Add a Party </h2>
   <label>
   Name
-  <input
-  `
+  <input name="name" add name here/>
+  </label>
+  <label>
+  Name
+  <input name="description" add description here/>
+  </label>
+  <label>
+  Name
+  <input name="date" type="date" add date here/>
+  </label>
+  <label>
+  Name
+  <input name="location" add location here/>
+  </label>
+  <button type="submit"> Add Party </button>
+  `;
+  $form.addEventListener("submit", addNewParty);
+  return $form;
 }
 
 // === Render ===
@@ -192,6 +208,7 @@ function render() {
       <section>
         <h2>Upcoming Parties</h2>
         <PartyList></PartyList>
+        <NewPartyForm></NewPartyForm>
       </section>
       <section id="selected">
         <h2>Party Details</h2>
@@ -202,6 +219,7 @@ function render() {
 
   $app.querySelector("PartyList").replaceWith(PartyList());
   $app.querySelector("SelectedParty").replaceWith(SelectedParty());
+  $app.querySelector("NewPartyForm").replaceWith(NewPartyForm());
 }
 
 async function init() {
